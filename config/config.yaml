@@ -1,0 +1,77 @@
+# Configuration file for AI Movie Recommendation System
+
+# Data settings
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  dataset: "movielens"  # movielens, custom
+  dataset_size: "100k"  # 100k, 1m, 10m, 20m
+  train_test_split: 0.8
+  random_seed: 42
+
+# Model settings
+models:
+  collaborative_filtering:
+    enabled: true
+    algorithms:
+      - "SVD"
+      - "NMF"
+      - "KNNBasic"
+      - "KNNWithMeans"
+    svd_factors: 100
+    n_epochs: 20
+    lr_all: 0.005
+    reg_all: 0.02
+  
+  content_based:
+    enabled: true
+    similarity_metric: "cosine"  # cosine, euclidean, pearson
+    top_n: 10
+  
+  deep_learning:
+    enabled: true
+    model_type: "NCF"  # NCF, AutoEncoder
+    embedding_dim: 50
+    hidden_layers: [128, 64, 32]
+    dropout_rate: 0.2
+    batch_size: 256
+    epochs: 50
+    learning_rate: 0.001
+  
+  hybrid:
+    enabled: true
+    weights:
+      collaborative: 0.5
+      content_based: 0.3
+      deep_learning: 0.2
+
+# Evaluation settings
+evaluation:
+  metrics:
+    - "RMSE"
+    - "MAE"
+    - "Precision@K"
+    - "Recall@K"
+    - "NDCG@K"
+  k_values: [5, 10, 20]
+  cross_validation_folds: 5
+
+# API settings
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: true
+  recommendations_per_request: 10
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Paths
+paths:
+  models: "models/saved_models"
+  checkpoints: "models/checkpoints"
+  logs: "logs"
+  results: "results"
